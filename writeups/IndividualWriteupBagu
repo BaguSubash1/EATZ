@@ -13,9 +13,12 @@ Working on the console view function and the model driver told me that the order
 
 
 **What Skip revealed and what I would draw differently.**
+What I would draw differently is to have the skip limit check before the order is completely removed and instead we would show a seperate path for the skip that was rejected. What I would also do is show the order ID lookup after a move is completed. The order would still retain its ID but the lookup points to a different node so things still work.
 
- I would draw the skip-limit check before the order is removed and show a separate path for a rejected skip. I would also show the order ID lookup being updated after a successful move. The order keeps its ID, but the lookup has to point to its new queue node so cancellation still works.
 
-**Where MVC felt like overhead.** Adding one option to the console meant wiring up the prompt, controller, and model. Keeping the controller handler small helped. It calls the model and passes the result or error to the view.
+**Where MVC felt like overhead.** 
+We added one option to the console so it forced riling up the prompt controller and the model. In the long run keeping the controller handler smaller helped a lot. It makes calls to the model and passes results or errors, whichever one it received, to the view.
 
-**How my use of GenAI changed across the projects.** Over the three projects, I got more specific about what I asked GenAI to do. By EATZ, I was giving it the codebase and spec and asking it to brainstorm test cases, especially edge cases. That gave me more situations to check. When I was unsure what a test should verify or what result to expect, I asked more focused follow-up questions and checked the answers against the spec.
+
+**How my use of GenAI changed across the projects.**
+In the first project, we really didnt use GenAI that much. It was strictly just pure coding and that took a lot longer and it was less efficient. In the second project, we relied on it too much, and some members of the team did not know exactly what they were doing. In EATZ, what we did was giving it the existing codebase and specs to create possible test case ideas and used it to help us when we were stuck with coding problems. This gave us more situations to check. If I was unsure on how to solve a specific test case I would ask clarification questions until i got the answer.
