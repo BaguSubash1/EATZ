@@ -1,0 +1,21 @@
+**What changed from the spec, and why?** 
+The one thing I added was the skip front order feature so that
+the cook could keep making dishes if the first customer was not 
+there on time. and so what we did was we shoed the order ID's when they were added or remade, and I also dropped the live counter because position based waittime was better enough for the demo. 
+
+
+**What separation of concerns means to me now.** 
+Before I thought it was all about putting code in the right files. This class over time changed my persepctive about it because it EATZ, orderline decides whether it can be skipped, while the controller connects to the menu choice to that action, and the view shows everything in the end.
+
+
+**Where keeping the model and view apart paid off.** 
+Working on the console view function and the model driver told me that the order info to shoow the customers stats and the model driver could both use the order rules on their own.  and we coudl also check the two-skip lmiit in jUnit without even running through the entire menu to save complexity
+
+
+**What Skip revealed and what I would draw differently.**
+
+ I would draw the skip-limit check before the order is removed and show a separate path for a rejected skip. I would also show the order ID lookup being updated after a successful move. The order keeps its ID, but the lookup has to point to its new queue node so cancellation still works.
+
+**Where MVC felt like overhead.** Adding one option to the console meant wiring up the prompt, controller, and model. Keeping the controller handler small helped. It calls the model and passes the result or error to the view.
+
+**How my use of GenAI changed across the projects.** Over the three projects, I got more specific about what I asked GenAI to do. By EATZ, I was giving it the codebase and spec and asking it to brainstorm test cases, especially edge cases. That gave me more situations to check. When I was unsure what a test should verify or what result to expect, I asked more focused follow-up questions and checked the answers against the spec.
