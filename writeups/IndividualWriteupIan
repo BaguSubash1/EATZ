@@ -1,0 +1,19 @@
+
+
+**What changed from the spec, and why.**
+Some things remained the same from the spec while others were changed. The live countdown was dropped because it required a listener and timer in the model, which was more of a change than desired for this assignment. The change feature implemented was called Skip. This occurred because a customer may not be at the window when they are called. The order ID was also printed in the view because the cook requires this in order to remake or cancel an order. In the spec this information was hidden from the view. A food menu was also added in choice 7.
+
+**What separation of concerns means now.**
+In week 10 my interpretation of separation of concerns was that each class should have a role (i.e., controller, view, or model). Now, I believe separation of concerns has to do with every decision having one place. The model makes decisions about what can and cannot be done. The view is responsible for how a decision is displayed. The controller is responsible for linking the other two. In EATZ, the view only deals with strings and OrderInfo, and the model never reads input or prints anything.
+
+**Where keeping the model and view separated was beneficial.**
+OrderLine and LinkedDeque can be tested directly in JUnit since they are not exposed to a keyboard. ModelDriver runs the model without a view. OrderValidator is in its own file so invalid input does not reach the queue and corrupt the deque.
+
+**What the Skip feature showed and what I would change in the diagram.**
+The four classes that were affected by the Skip feature were Order (skipCount), OrderLine (skipFront), ConsoleView (showSkipText) and EatzController (choice 6). LinkedDeque was not affected by the feature. One thing that was not captured in the diagram was the nodeById map. When an order is skipped a new node is created for that order. In order to maintain integrity of the Cancel option, skipFront must replace the old node. On the next diagram I would add the nodeById map. We also predicted in D3 to dequeue before we check the skip count. Instead the code first uses peek() to check the skip count. This means that if a third skip is rejected the line remains untouched.
+
+**Where MVC was overkill and how it was dealt with.**
+For displaying the food menu (choice 7), the view was able to display the menu but in order for the view to do so it had to go through the controller first. OrderInfo seemed overkill because all it does is print a ticket. Both of these features were small and kept that way. For the food menu the controller passes the list of food items to the view. For OrderInfo only the fields the view needs to print a ticket are passed through the controller to the view.
+
+**How my use of GenAI changed between the three projects.**
+For all three of the projects I have used GenAI to answer questions for things that I did not know how to solve and to check my code. I have become less reliant on GenAI over time. For this project I primarily used GenAI to check my code and make minor fixes to my code. Having the JUnit tests and a spec helped improve my ability to determine if my answer is correct.
